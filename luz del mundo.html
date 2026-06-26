@@ -1,0 +1,502 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Biblia Interactiva para Niños</title>
+    <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Fredoka:wght@400;600;700&display=swap');
+        body {
+            font-family: 'Fredoka', sans-serif;
+            background-color: #0b132b;
+            user-select: none;
+        }
+        .star {
+            position: absolute;
+            background: white;
+            border-radius: 50%;
+            animation: twinkle 2s infinite ease-in-out;
+        }
+        @keyframes twinkle {
+            0%, 100% { opacity: 0.3; }
+            50% { opacity: 1; }
+        }
+        .slide { display: none; }
+        .slide.active { display: flex; }
+    </style>
+</head>
+<body class="relative min-h-screen text-white overflow-hidden flex flex-col justify-between p-4 md:p-8">
+
+    <!-- Fondo de Estrellas -->
+    <div id="stars-container" class="absolute inset-0 pointer-events-none overflow-hidden z-0"></div>
+
+    <!-- Barra de Progreso Superior -->
+    <div class="w-full max-w-4xl mx-auto z-10 bg-slate-800/50 rounded-full p-1 border border-slate-700 backdrop-blur-sm">
+        <div id="progress-bar" class="bg-gradient-to-r from-amber-400 via-orange-500 to-emerald-400 h-4 rounded-full transition-all duration-500" style="width: 0%;"></div>
+    </div>
+
+    <!-- CONTENEDOR PRINCIPAL -->
+    <main class="flex-1 flex flex-col items-center justify-center z-10 max-w-5xl w-full mx-auto my-6 text-center">
+        
+        <!-- PANTALLA DE INICIO -->
+        <div id="slide-0" class="slide active flex-col items-center justify-center gap-6">
+            <div class="text-6xl md:text-8xl animate-bounce mb-2">🌙</div>
+            <h1 class="text-4xl md:text-6xl font-bold text-amber-300 drop-shadow-[0_5px_5px_rgba(0,0,0,0.8)]">
+                Jesús es la Luz del Mundo
+            </h1>
+            <p class="text-xl text-slate-300 max-w-md">Una aventura interactiva para descubrir la verdad juntos.</p>
+            <button onclick="nextSlide()" class="mt-4 bg-gradient-to-r from-amber-400 to-orange-500 hover:scale-105 text-slate-950 font-bold text-2xl px-8 py-4 rounded-2xl shadow-lg transition-all border-b-4 border-orange-700 active:border-b-0 cursor-pointer">
+                Comenzar la aventura <i class="fa-solid fa-gamepad ml-2"></i>
+            </button>
+        </div>
+
+        <!-- SECCIÓN 1: ROMPEHIELO -->
+        <div id="slide-1" class="slide flex-col items-center justify-center gap-8">
+            <h2 class="text-4xl md:text-6xl font-bold text-cyan-300">¿Qué pasa cuando todo está oscuro?</h2>
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-4 w-full max-w-2xl mt-4">
+                <div id="rh-1" class="opacity-0 bg-slate-800/80 p-5 rounded-2xl text-xl border border-slate-700 transition-all duration-500">✨ No podemos ver.</div>
+                <div id="rh-2" class="opacity-0 bg-slate-800/80 p-5 rounded-2xl text-xl border border-slate-700 transition-all duration-500">✨ Podemos tropezar.</div>
+                <div id="rh-3" class="opacity-0 bg-slate-800/80 p-5 rounded-2xl text-xl border border-slate-700 transition-all duration-500">✨ Nos da miedo.</div>
+                <div id="rh-4" class="opacity-0 bg-slate-800/80 p-5 rounded-2xl text-xl border border-slate-700 transition-all duration-500">✨ Buscamos una luz.</div>
+            </div>
+            <p class="text-sm text-slate-400 italic">(Presiona "Espacio" o da click a la pantalla para revelar respuestas)</p>
+        </div>
+
+        <!-- SECCIÓN 2: DESCUBRIENDO EL VERSÍCULO (JUAN 8:12) -->
+        <div id="slide-2" class="slide flex-col items-center justify-center gap-6">
+            <h2 class="text-2xl text-amber-400 font-bold uppercase tracking-wider mb-2">Juan 8:12</h2>
+            
+            <div id="verse-container" class="flex flex-wrap justify-center gap-3 text-3xl md:text-5xl font-bold uppercase tracking-wide max-w-3xl">
+                <span class="opacity-20 transition-all duration-300 px-1.5 rounded-xl">Yo</span>
+                <span class="opacity-20 transition-all duration-300 px-1.5 rounded-xl">soy</span>
+                <span class="opacity-20 transition-all duration-300 px-1.5 rounded-xl text-amber-300">la</span>
+                <span class="opacity-20 transition-all duration-300 px-1.5 rounded-xl text-amber-300">luz</span>
+                <span class="opacity-20 transition-all duration-300 px-1.5 rounded-xl">del</span>
+                <span class="opacity-20 transition-all duration-300 px-1.5 rounded-xl">mundo;</span>
+            </div>
+
+            <div id="verse-full" class="opacity-0 max-w-3xl bg-slate-800/60 border border-slate-700/50 p-6 rounded-2xl text-xl md:text-2xl font-medium text-emerald-300 transition-all duration-700 transform translate-y-4">
+                "...el que me sigue, no andará en tinieblas, sino que tendrá la luz de la vida."
+            </div>
+
+            <p id="verse-sub-text" class="text-lg text-slate-400 italic max-w-lg mt-2 opacity-0">
+                ¿Por qué creen que Jesús prometió que no caminaremos a oscuras?
+            </p>
+            <p class="text-xs text-slate-500 italic">(Presiona "Espacio" o da click para descubrirlo por partes)</p>
+        </div>
+
+        <!-- SECCIÓN 3: DESCUBRE LA RESPUESTA -->
+        <div id="slide-3" class="slide flex-col items-center justify-center gap-6">
+            <h2 class="text-3xl md:text-5xl font-bold text-amber-400 mb-4">¿Qué hace la luz?</h2>
+            <div class="grid grid-cols-2 md:grid-cols-4 gap-6 w-full max-w-3xl">
+                <div onclick="revealBox(this, '✔ Ilumina')" class="aspect-square bg-amber-500 hover:bg-amber-400 border-b-8 border-amber-700 flex flex-col items-center justify-center rounded-3xl text-4xl font-bold cursor-pointer transition-all active:scale-95 shadow-lg text-slate-950">
+                    <span class="box-text">?</span>
+                </div>
+                <div onclick="revealBox(this, '✔ Guía')" class="aspect-square bg-amber-500 hover:bg-amber-400 border-b-8 border-amber-700 flex flex-col items-center justify-center rounded-3xl text-4xl font-bold cursor-pointer transition-all active:scale-95 shadow-lg text-slate-950">
+                    <span class="box-text">?</span>
+                </div>
+                <div onclick="revealBox(this, '✔ Protege')" class="aspect-square bg-amber-500 hover:bg-amber-400 border-b-8 border-amber-700 flex flex-col items-center justify-center rounded-3xl text-4xl font-bold cursor-pointer transition-all active:scale-95 shadow-lg text-slate-950">
+                    <span class="box-text">?</span>
+                </div>
+                <div onclick="revealBox(this, '✔ Ayuda')" class="aspect-square bg-amber-500 hover:bg-amber-400 border-b-8 border-amber-700 flex flex-col items-center justify-center rounded-3xl text-4xl font-bold cursor-pointer transition-all active:scale-95 shadow-lg text-slate-950">
+                    <span class="box-text">?</span>
+                </div>
+            </div>
+        </div>
+
+        <!-- SECCIÓN 4: SITUACIONES COTIDIANAS -->
+        <div id="slide-4" class="slide flex-col items-center justify-center gap-6 w-full max-w-2xl">
+            <h2 class="text-2xl text-amber-400 font-semibold tracking-widest uppercase">¿Qué haría alguien que sigue a Jesús?</h2>
+            <div id="sit-1" class="sit-card bg-slate-800 border-2 border-amber-500/30 p-8 rounded-3xl shadow-xl w-full">
+                <div class="text-5xl mb-4">🏫</div>
+                <p class="text-2xl font-bold">Estás en la escuela, un amigo quiere copiar tu tarea...</p>
+            </div>
+            <div id="sit-2" class="sit-card hidden bg-slate-800 border-2 border-amber-500/30 p-8 rounded-3xl shadow-xl w-full">
+                <div class="text-5xl mb-4">⚽</div>
+                <p class="text-2xl font-bold">Estás jugando fútbol y empujas a alguien sin querer...</p>
+            </div>
+            <div id="sit-3" class="sit-card hidden bg-slate-800 border-2 border-amber-500/30 p-8 rounded-3xl shadow-xl w-full">
+                <div class="text-5xl mb-4">🏠</div>
+                <p class="text-2xl font-bold">En tu casa rompiste un vaso y nadie te vio...</p>
+            </div>
+        </div>
+
+        <!-- SECCIÓN 5: HISTORIA BÍBLICA EXPANDIDA (MARCOS 10:46-52) -->
+        <div id="slide-5" class="slide flex-col items-center justify-center gap-6">
+            <h2 class="text-2xl text-emerald-400 font-bold uppercase tracking-wider">Marcos 10:46-52</h2>
+            <div id="story-emoji" class="text-7xl md:text-9xl transition-all duration-500 animate-pulse">👨‍🦯 🪵</div>
+            <p id="story-text" class="text-2xl md:text-4xl font-bold max-w-3xl text-slate-200 min-h-[6rem] bg-slate-900/40 p-6 rounded-2xl border border-slate-800">
+                Bartimeo el ciego, hijo de Timeo, estaba sentado junto al camino mendigando...
+            </p>
+            <p class="text-sm text-amber-400 italic font-semibold">(Presiona "Espacio" o da click para avanzar en la historia)</p>
+        </div>
+
+        <!-- SECCIÓN 6: DETECTIVE BÍBLICO -->
+        <div id="slide-6" class="slide flex-col items-center justify-center gap-6 w-full">
+            <h2 class="text-3xl font-bold text-amber-400"><i class="fa-solid fa-magnifying-glass animate-bounce"></i> ¡Encuentra las pistas!</h2>
+            <div class="grid grid-cols-4 gap-4 max-w-md w-full my-4">
+                <button onclick="revealClue(this, '💡', 'La Luz representa que Jesús nos muestra el camino correcto.')" class="bg-slate-800 text-4xl p-6 rounded-2xl hover:scale-110 active:scale-90 transition-all border border-slate-700 cursor-pointer">💡</button>
+                <button onclick="revealClue(this, '📖', 'La Biblia es el manual de instrucciones que Dios nos dejó.')" class="bg-slate-800 text-4xl p-6 rounded-2xl hover:scale-110 active:scale-90 transition-all border border-slate-700 cursor-pointer">📖</button>
+                <button onclick="revealClue(this, '❤️', 'El Corazón es el amor incondicional que debemos compartir.')" class="bg-slate-800 text-4xl p-6 rounded-2xl hover:scale-110 active:scale-90 transition-all border border-slate-700 cursor-pointer">❤️</button>
+                <button onclick="revealClue(this, '👣', 'Las Huellas significan que caminamos siguiendo sus pasos.')" class="bg-slate-800 text-4xl p-6 rounded-2xl hover:scale-110 active:scale-90 transition-all border border-slate-700 cursor-pointer">👣</button>
+            </div>
+            <div id="clue-display" class="bg-slate-900/80 p-6 rounded-2xl border border-emerald-500/20 max-w-xl min-h-[5rem] flex items-center justify-center text-xl text-emerald-300 font-semibold opacity-0 transition-all duration-300">
+                Selecciona una pista para analizarla...
+            </div>
+        </div>
+
+        <!-- SECCIÓN 7: CONSTRUYAMOS LA ENSEÑANZA -->
+        <div id="slide-7" class="slide flex-col items-center justify-center gap-4">
+            <div class="relative flex items-center justify-center my-4">
+                <i id="big-heart" class="fa-solid fa-heart text-8xl md:text-9xl text-slate-700 transition-all duration-500"></i>
+                <div id="heart-word" class="absolute font-bold text-xl md:text-2xl text-slate-950 uppercase tracking-wider scale-0 transition-all duration-300 bg-white/90 px-3 py-1 rounded-full shadow-lg">Comienzo</div>
+            </div>
+            <h3 class="text-2xl md:text-3xl font-semibold mt-4">Así trabaja Jesús. ¡Va llenando nuestro corazón!</h3>
+            <p class="text-sm text-slate-400 italic">(Presiona espacio para agregar virtudes)</p>
+        </div>
+
+        <!-- SECCIÓN 8: MOMENTO DE REFLEXIÓN -->
+        <div id="slide-8" class="slide flex-col items-center justify-center gap-6 transition-all duration-1000">
+            <div class="text-7xl animate-pulse filter drop-shadow-[0_0_20px_rgba(251,191,36,0.8)]">🕯️</div>
+            <h2 class="text-3xl md:text-5xl font-bold tracking-wide text-amber-200">Si Jesús caminara contigo mañana...</h2>
+            <p class="text-4xl md:text-6xl text-emerald-400 font-bold mt-4">¿Qué cambiaría?</p>
+        </div>
+
+        <!-- SECCIÓN 9: EL RETO -->
+        <div id="slide-9" class="slide flex-col items-center justify-center gap-6 w-full">
+            <h2 class="text-3xl md:text-5xl font-bold text-orange-400">🎯 Escoge tu Reto Semanal</h2>
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-6 w-full max-w-4xl mt-4">
+                <div onclick="selectChallenge(this)" class="bg-slate-800 p-8 rounded-3xl border-2 border-slate-700 hover:border-amber-400 transition-all cursor-pointer transform hover:-translate-y-2 flex flex-col items-center justify-center gap-4">
+                    <span class="text-6xl">🏠</span>
+                    <span class="text-2xl font-bold">En mi Casa</span>
+                </div>
+                <div onclick="selectChallenge(this)" class="bg-slate-800 p-8 rounded-3xl border-2 border-slate-700 hover:border-amber-400 transition-all cursor-pointer transform hover:-translate-y-2 flex flex-col items-center justify-center gap-4">
+                    <span class="text-6xl">🏫</span>
+                    <span class="text-2xl font-bold">En la Escuela</span>
+                </div>
+                <div onclick="selectChallenge(this)" class="bg-slate-800 p-8 rounded-3xl border-2 border-slate-700 hover:border-amber-400 transition-all cursor-pointer transform hover:-translate-y-2 flex flex-col items-center justify-center gap-4">
+                    <span class="text-6xl">⚽</span>
+                    <span class="text-2xl font-bold">Con mis Amigos</span>
+                </div>
+            </div>
+        </div>
+
+        <!-- FINAL -->
+        <div id="slide-10" class="slide flex-col items-center justify-center gap-8">
+            <div class="text-6xl animate-bounce">👑</div>
+            <h2 class="text-4xl md:text-6xl font-bold bg-gradient-to-r from-amber-400 to-yellow-200 bg-clip-text text-transparent">
+                "YO SOY LA LUZ DEL MUNDO"
+            </h2>
+            <p class="text-3xl font-semibold text-emerald-300 border-t-2 border-slate-700 pt-6 max-w-xl">
+                ¿Aceptas caminar con Jesús cada día?
+            </p>
+            <button onclick="resetAdventure()" class="text-sm bg-slate-800 hover:bg-slate-700 text-slate-400 px-4 py-2 rounded-xl mt-4 transition-all cursor-pointer">
+                <i class="fa-solid fa-rotate-right mr-1"></i> Reiniciar clase
+            </button>
+        </div>
+
+    </main>
+
+    <!-- CONTROLADORES INFERIORES -->
+    <footer class="w-full max-w-4xl mx-auto flex items-center justify-between z-10 pt-4 border-t border-slate-800/60">
+        <button onclick="prevSlide()" class="bg-slate-800/80 hover:bg-slate-700 border border-slate-600 px-5 py-3 rounded-xl transition-all font-semibold active:scale-95 cursor-pointer">
+            <i class="fa-solid fa-arrow-left mr-2"></i> Atrás
+        </button>
+        
+        <span id="slide-indicator" class="text-sm font-bold tracking-widest text-slate-400 uppercase bg-slate-900 px-4 py-2 rounded-full">Aventura 0%</span>
+        
+        <button onclick="nextSlide()" class="bg-emerald-500 hover:bg-emerald-400 text-slate-950 font-bold px-6 py-3 rounded-xl transition-all shadow-md active:scale-95 cursor-pointer">
+            Siguiente <i class="fa-solid fa-arrow-right ml-2"></i>
+        </button>
+    </footer>
+
+    <!-- MODO MAESTRO -->
+    <div id="teacher-panel" class="fixed bottom-4 right-4 z-50 max-w-xs md:max-w-md bg-slate-900/95 border-2 border-amber-500/40 rounded-2xl shadow-2xl backdrop-blur-md text-slate-200 transition-all duration-300 w-72 md:w-96 overflow-hidden">
+        <header onclick="toggleTeacherPanel()" class="bg-gradient-to-r from-amber-500 to-orange-600 text-slate-950 font-bold px-4 py-3 flex items-center justify-between cursor-pointer">
+            <span><i class="fa-solid fa-graduation-cap mr-2"></i> MODO MAESTRO</span>
+            <i id="panel-chevron" class="fa-solid fa-chevron-down transition-transform"></i>
+        </header>
+        <div id="panel-content" class="p-4 flex flex-col gap-3 max-h-60 overflow-y-auto text-sm transition-all duration-300">
+            <div>
+                <strong class="text-amber-400 block uppercase tracking-wide text-xs mb-1">🎯 Objetivo de la Sección:</strong>
+                <p id="t-objective">Cargando...</p>
+            </div>
+            <hr class="border-slate-800">
+            <div>
+                <strong class="text-cyan-400 block uppercase tracking-wide text-xs mb-1">❓ Pregunta Guía:</strong>
+                <p id="t-question">Cargando...</p>
+            </div>
+            <hr class="border-slate-800">
+            <div>
+                <strong class="text-emerald-400 block uppercase tracking-wide text-xs mb-1">💡 Versículo de Apoyo:</strong>
+                <p id="t-support">Cargando...</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- SCRIPT DE CONTROL TOTAL -->
+    <script>
+        const teacherData = {
+            0: { obj: "Dar la bienvenida de manera interactiva y captar atención inmediata.", q: "¿Quién está listo para una aventura hoy?", sup: "Efesios 5:8" },
+            1: { obj: "Que experimenten la incomodidad de la oscuridad antes de ver la luz.", q: "¿Les da miedo la oscuridad? ¿Qué es lo primero que buscan en casa?", sup: "Juan 8:12" },
+            2: { obj: "Memorizar Juan 8:12 dividiendo el texto en versículos clave.", q: "Hagan énfasis en la promesa: 'no andará en tinieblas'.", sup: "Juan 8:12" },
+            3: { obj: "Asociar las funciones de la luz física con las acciones espirituales de Jesús.", q: "¿Cómo nos protege la luz en una noche oscura?", sup: "1 Juan 1:5" },
+            4: { obj: "Aplicación práctica y toma de decisiones cristianas.", q: "¿Qué harían ustedes si nadie en la tierra los estuviera viendo?", sup: "Proverbios 4:18" },
+            5: { obj: "Desarrollar la fe de Bartimeo y el poder del milagro de Jesús.", q: "¿Qué detuvo a Jesús? ¡El grito de fe de Bartimeo! No se rindan.", sup: "Marcos 10:46-52" },
+            6: { obj: "Gamificación: Conexión de conceptos abstractos con objetos visuales.", q: "¿Qué pista nos recuerda lo que estamos leyendo hoy?", sup: "2 Timoteo 3:16" },
+            7: { obj: "Visualizar el cambio interno que produce el Espíritu Santo en nosotros.", q: "¿Cómo se siente un corazón lleno de cosas buenas?", sup: "Gálatas 5:22-23" },
+            8: { obj: "Crear un espacio de intimidad, silencio y autoreflexión profunda.", q: "Baja el tono de voz y dales 30 segundos de completo silencio.", sup: "Mateo 28:20" },
+            9: { obj: "Compromiso de acción real para la semana entrante.", q: "Pide que levanten la mano según la tarjeta que eligieron.", sup: "Santiago 1:22" },
+            10: { obj: "Consolidación de la enseñanza y llamado a la acción.", q: "Hagan una oración final reforzando el reto elegido.", sup: "Juan 12:46" }
+        };
+
+        let currentSlide = 0;
+        const totalSlides = 10;
+        
+        let subSteps = { 1: 0, 2: 0, 4: 1, 5: 0, 7: 0 };
+
+        // Inicializar estrellas
+        function createStars() {
+            const container = document.getElementById('stars-container');
+            container.innerHTML = '';
+            for (let i = 0; i < 60; i++) {
+                const star = document.createElement('div');
+                star.className = 'star';
+                star.style.width = `${Math.random() * 3}px`;
+                star.style.height = star.style.width;
+                star.style.left = `${Math.random() * 100}%`;
+                star.style.top = `${Math.random() * 100}%`;
+                star.style.animationDelay = `${Math.random() * 2}s`;
+                container.appendChild(star);
+            }
+        }
+        createStars();
+
+        // Audio Nativo por Código
+        function playSound(type) {
+            try {
+                const ctx = new (window.AudioContext || window.webkitAudioContext)();
+                const osc = ctx.createOscillator();
+                const gain = ctx.createGain();
+                osc.connect(gain);
+                gain.connect(ctx.destination);
+
+                if (type === 'click') {
+                    osc.type = 'sine';
+                    osc.frequency.setValueAtTime(400, ctx.currentTime);
+                    osc.frequency.exponentialRampToValueAtTime(800, ctx.currentTime + 0.1);
+                    gain.gain.setValueAtTime(0.3, ctx.currentTime);
+                    gain.gain.exponentialRampToValueAtTime(0.01, ctx.currentTime + 0.1);
+                    osc.start(); osc.stop(ctx.currentTime + 0.1);
+                } else if (type === 'success') {
+                    osc.type = 'triangle';
+                    osc.frequency.setValueAtTime(523.25, ctx.currentTime);
+                    osc.frequency.setValueAtTime(659.25, ctx.currentTime + 0.1);
+                    osc.frequency.setValueAtTime(783.99, ctx.currentTime + 0.2);
+                    gain.gain.setValueAtTime(0.2, ctx.currentTime);
+                    gain.gain.exponentialRampToValueAtTime(0.01, ctx.currentTime + 0.4);
+                    osc.start(); osc.stop(ctx.currentTime + 0.4);
+                } else if (type === 'deep') {
+                    osc.type = 'sawtooth';
+                    osc.frequency.setValueAtTime(150, ctx.currentTime);
+                    osc.frequency.linearRampToValueAtTime(80, ctx.currentTime + 0.3);
+                    gain.gain.setValueAtTime(0.2, ctx.currentTime);
+                    gain.gain.exponentialRampToValueAtTime(0.01, ctx.currentTime + 0.3);
+                    osc.start(); osc.stop(ctx.currentTime + 0.3);
+                }
+            } catch(e) { console.log("Audio no soportado o requiere interacción previa"); }
+        }
+
+        // Navegador de Diapositivas
+        function showSlide(index) {
+            document.querySelectorAll('.slide').forEach(s => s.classList.remove('active'));
+            document.getElementById(`slide-${index}`).classList.add('active');
+            
+            const pct = Math.round((index / totalSlides) * 100);
+            document.getElementById('progress-bar').style.width = `${pct}%`;
+            document.getElementById('slide-indicator').innerText = `Aventura ${pct}%`;
+            
+            document.getElementById('t-objective').innerText = teacherData[index].obj;
+            document.getElementById('t-question').innerText = teacherData[index].q;
+            document.getElementById('t-support').innerText = teacherData[index].sup;
+
+            if (index === 8) {
+                document.body.style.backgroundColor = "#020617";
+            } else {
+                document.body.style.backgroundColor = "#0b132b";
+            }
+        }
+
+        function nextSlide() {
+            if (currentSlide < totalSlides) {
+                currentSlide++;
+                playSound('click');
+                showSlide(currentSlide);
+            }
+        }
+
+        function prevSlide() {
+            if (currentSlide > 0) {
+                currentSlide--;
+                playSound('click');
+                showSlide(currentSlide);
+            }
+        }
+
+        // Escucha del Teclado e Interacción de Pantalla Completa
+        window.addEventListener('keydown', (e) => {
+            if (e.code === 'Space') {
+                e.preventDefault();
+                handleInteractions();
+            }
+        });
+
+        // Evento para que al dar click al área de la diapositiva también ejecute la acción interna
+        document.querySelector('main').addEventListener('click', (e) => {
+            if(e.target.tagName !== 'BUTTON' && !e.target.closest('button') && !e.target.closest('[onclick]')) {
+                handleInteractions();
+            }
+        });
+
+        // MANEJADOR PRINCIPAL DE INTERACCIONES INTERNAS (ESPACIO / CLICK GENERAL)
+        function handleInteractions() {
+            // 1. Rompehielo
+            if (currentSlide === 1) {
+                subSteps[1]++;
+                if (subSteps[1] <= 4) {
+                    document.getElementById(`rh-${subSteps[1]}`).style.opacity = "1";
+                    playSound('success');
+                }
+            }
+            // 2. Descubriendo Juan 8:12
+            else if (currentSlide === 2) {
+                const words = document.querySelectorAll('#verse-container span');
+                const fullVerse = document.getElementById('verse-full');
+                const subQuestion = document.getElementById('verse-sub-text');
+
+                if (subSteps[2] < words.length) {
+                    words[subSteps[2]].style.opacity = "1";
+                    words[subSteps[2]].classList.add('bg-amber-500/20', 'scale-105');
+                    playSound('click');
+                    subSteps[2]++;
+                } else if (fullVerse.classList.contains('opacity-0')) {
+                    fullVerse.classList.remove('opacity-0', 'translate-y-4');
+                    fullVerse.classList.add('opacity-100', 'translate-y-0');
+                    playSound('success');
+                } else {
+                    subQuestion.style.opacity = "1";
+                    document.getElementById('verse-container').classList.add('animate-pulse');
+                    playSound('click');
+                }
+            }
+            // 4. Situaciones Cotidianas
+            else if (currentSlide === 4) {
+                if (subSteps[4] < 3) {
+                    document.getElementById(`sit-${subSteps[4]}`).classList.add('hidden');
+                    subSteps[4]++;
+                    document.getElementById(`sit-${subSteps[4]}`).classList.remove('hidden');
+                    playSound('click');
+                }
+            }
+            // 5. Historia Bíblica: Marcos 10:46-52 (Fases de Clics Corregidas)
+            else if (currentSlide === 5) {
+                subSteps[5]++;
+                const emoji = document.getElementById('story-emoji');
+                const text = document.getElementById('story-text');
+                
+                if (subSteps[5] === 1) {
+                    emoji.innerText = "👨‍🦯 🚶‍♂️...🚶‍♀️...🚶‍♂️";
+                    text.innerHTML = "<span class='text-amber-400'>Marcos 10:47</span><br>'Y oyendo que era Jesús nazareno, comenzó a dar voces y a decir: ¡Jesús, Hijo de David, ten misericordia de mí!'";
+                    playSound('click');
+                } else if (subSteps[5] === 2) {
+                    emoji.innerText = "🗣️ ❌ 🤫";
+                    text.innerHTML = "<span class='text-amber-400'>Marcos 10:48</span><br>'Y muchos le reprendían para que callase, pero él clamaba mucho más: ¡Hijo de David, ten misericordia de mí!'";
+                    playSound('deep');
+                } else if (subSteps[5] === 3) {
+                    emoji.innerText = "🛑 🧥💨 🏃‍♂️";
+                    text.innerHTML = "<span class='text-amber-400'>Marcos 10:49-50</span><br>'Entonces Jesús, deteniéndose, mandó llamarle... Él entonces, arrojando su capa, se levantó y vino a Jesús.'";
+                    playSound('click');
+                } else if (subSteps[5] === 4) {
+                    emoji.innerText = "✝️ ❓ 👨‍🦯";
+                    text.innerHTML = "<span class='text-amber-400'>Marcos 10:51</span><br>'Respondiendo Jesús, le dijo: ¿Qué quieres que te haga? Y el ciego le dijo: Maestro, que recobre la vista.'";
+                    playSound('deep');
+                } else if (subSteps[5] === 5) {
+                    emoji.innerText = "✨ 👁️ 🤩 ☀️";
+                    text.innerHTML = "<span class='text-amber-400'>Marcos 10:52</span><br>'Y Jesús le dijo: Vete, tu fe te ha salvado. Y en seguida recobró la vista, y seguía a Jesús en el camino.'";
+                    text.classList.remove('text-slate-200');
+                    text.classList.add('text-emerald-300', 'border-emerald-500/40');
+                    playSound('success');
+                }
+            }
+            // 7. Llenar el Corazón
+            else if (currentSlide === 7) {
+                const words = ["Amor", "Perdón", "Obediencia", "Fe", "Esperanza"];
+                const heart = document.getElementById('big-heart');
+                const label = document.getElementById('heart-word');
+                
+                if (subSteps[7] < words.length) {
+                    label.innerText = words[subSteps[7]];
+                    label.classList.remove('scale-0');
+                    label.classList.add('scale-100');
+                    
+                    heart.classList.remove('text-slate-700');
+                    heart.style.color = `rgb(${120 + (subSteps[7] * 25)}, 40, 70)`;
+                    
+                    playSound('success');
+                    subSteps[7]++;
+                }
+            }
+        }
+
+        // Cajas Misteriosas
+        function revealBox(element, text) {
+            const span = element.querySelector('.box-text');
+            if (span.innerText === '?') {
+                span.innerText = text;
+                element.classList.replace('bg-amber-500', 'bg-emerald-400');
+                element.classList.remove('border-amber-700');
+                element.classList.add('border-emerald-600', 'text-slate-950');
+                playSound('success');
+            }
+        }
+
+        // Pistas Detective
+        function revealClue(btn, emoji, explanation) {
+            const display = document.getElementById('clue-display');
+            display.style.opacity = "1";
+            display.innerHTML = `<span class="text-3xl mr-3">${emoji}</span> ${explanation}`;
+            btn.classList.add('bg-emerald-900/50', 'border-emerald-500');
+            playSound('click');
+        }
+
+        // Tarjetas del Reto
+        function selectChallenge(card) {
+            document.querySelectorAll('#slide-9 .grid > div').forEach(c => c.classList.remove('border-emerald-400', 'bg-slate-700'));
+            card.classList.add('border-emerald-400', 'bg-slate-700');
+            playSound('success');
+        }
+
+        // Control Panel Maestro
+        function toggleTeacherPanel() {
+            const content = document.getElementById('panel-content');
+            const chevron = document.getElementById('panel-chevron');
+            if (content.classList.contains('hidden')) {
+                content.classList.remove('hidden');
+                chevron.classList.replace('fa-chevron-up', 'fa-chevron-down');
+            } else {
+                content.classList.add('hidden');
+                chevron.classList.replace('fa-chevron-down', 'fa-chevron-up');
+            }
+        }
+
+        function resetAdventure() {
+            location.reload();
+        }
+
+        // Cargar primera escena al iniciar
+        showSlide(0);
+    </script>
+</body>
+</html>
